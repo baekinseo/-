@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>기후변화 대응 전략 평가 루브릭</title>
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; padding: 20px; background-color: #f8f9fa; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+    .sub-title { font-size: 14px; color: #008080; font-weight: bold; margin-bottom: 4px; }
+    .title { font-size: 24px; font-weight: bold; margin: 0; }
+    .total-score { font-size: 16px; font-weight: bold; color: #333; }
+    
+    /* 조 선택 전용 스타일 */
+    .group-selection {
+      background-color: #f1f5f9;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .group-selection label { font-weight: bold; font-size: 16px; color: #1e293b; }
+    .group-selection select {
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: white;
+      cursor: pointer;
+      width: 150px;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background-color: #0f172a; color: white; padding: 14px 10px; text-align: left; font-size: 15px; }
+    td { padding: 16px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    
+    /* 항목 열 너비 및 글자 크기 조정 (줄바꿈 방지) */
+    .item-name { 
+      font-weight: bold; 
+      font-size: 15px; 
+      width: 26%; 
+      white-space: nowrap; 
+    }
+    .item-desc { font-size: 14px; color: #475569; width: 59%; line-height: 1.5; }
+    .score-select { width: 15%; text-align: center; }
+    
+    table select {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #2563eb;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      cursor: pointer;
+    }
+    
+    .btn-submit {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      background-color: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-submit:hover { background-color: #1d4ed8; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="sub-title">토의 및 발표 채점 기준표</div>
+  <div class="header">
+    <h2 class="title">기후변화 대응 전략 평가 루브릭</h2>
+    <div class="total-score">총점 20점 만점 (항목별 5점)</div>
+  </div>
+
+  <form id="rubricForm">
+    <!-- 조 선택 드롭다운 -->
+    <div class="group-selection">
+      <label for="groupSelect">평가 대상 조 선택:</label>
+      <select id="groupSelect" name="group" required>
+        <option value="">조 선택</option>
+        <option value="1조">1조</option>
+        <option value="2조">2조</option>
+        <option value="3조">3조</option>
+        <option value="4조">4조</option>
+        <option value="5조">5조</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>평가 항목</th>
+          <th>평가 기준 질문</th>
+          <th style="text-align: center;">배점 (선택)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="item-name">1. 경제성</td>
+          <td class="item-desc">한정된 국가 예산을 낭비 없이 효율적으로 배분하였으며, 비용 대비 피해 저감 효과가 타당한가?</td>
+          <td class="score-select">
+            <select name="score1" required>
+              <option value="">선택</option>
+              <option value="1">1점</option>
+              <option value="2">2점</option>
+              <option value="3">3점</option>
+              <option value="4">4점</option>
+              <option value="5">5점</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">2. 실현 가능성</td>
+          <td class="item-desc">현재 대한민국의 에너지 수급 여건, 기술 수준, 방재 인프라 현실을 반영한 실행 가능한 대안인가?</td>
+          <td class="score-select">
+            <select name="score2" required>
+              <option value="">선택</option>
+              <option value="1">1점</option>
+              <option value="2">2점</option>
+              <option value="3">3점</option>
+              <option value="4">4점</option>
+              <option value="5">5점</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">3. 지속성</td>
+          <td class="item-desc">단기적 대응에 따른 양의 되먹임을 차단하고, 중장기적으로 완화·적응 비중을 조율할 수 있는가?</td>
+          <td class="score-select">
+            <select name="score3" required>
+              <option value="">선택</option>
+              <option value="1">1점</option>
+              <option value="2">2점</option>
+              <option value="3">3점</option>
+              <option value="4">4점</option>
+              <option value="5">5점</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-name">4. 기후위기 해결 기여도</td>
+          <td class="item-desc">IPCC 과학적 근거에 기반하여 생태계 보전, 생활환경 보호, 기후 난민 연대에 실질적으로 기여하는가?</td>
+          <td class="score-select">
+            <select name="score4" required>
+              <option value="">선택</option>
+              <option value="1">1점</option>
+              <option value="2">2점</option>
+              <option value="3">3점</option>
+              <option value="4">4점</option>
+              <option value="5">5점</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button type="submit" class="btn-submit">제출하기</button>
+  </form>
+</div>
+
+<script>
+  // Google Apps Script 웹앱 URL을 이곳에 넣으세요
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz59vtOydt-9cF7JpW7NaStnK-8OmiXmYoUvevpjTpBbk4sS9-pbUsEbFFt8AOhIO49BQ/exec";
+
+  document.getElementById('rubricForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = {
+      timestamp: new Date().toLocaleString('ko-KR'),
+      group: formData.get('group'),
+      score1: Number(formData.get('score1')),
+      score2: Number(formData.get('score2')),
+      score3: Number(formData.get('score3')),
+      score4: Number(formData.get('score4')),
+      total: Number(formData.get('score1')) + Number(formData.get('score2')) + Number(formData.get('score3')) + Number(formData.get('score4'))
+    };
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      alert(`[${data.group}] 채점이 완료되었습니다! (총점: ${data.total}점)`);
+      this.reset();
+    } catch (err) {
+      alert("제출 중 오류가 발생했습니다.");
+      console.error(err);
+    }
+  });
+</script>
+</body>
+</html>
